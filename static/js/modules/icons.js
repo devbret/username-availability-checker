@@ -1,0 +1,123 @@
+import { el } from "./dom.js";
+
+const ICON_SLUGS = {
+  YouTube: "youtube",
+  WordPress: "wordpress",
+  X: "x",
+  Facebook: "facebook",
+  Instagram: "instagram",
+  GitHub: "github",
+  Reddit: "reddit",
+  LinkedIn: "linkedin",
+  Pinterest: "pinterest",
+  Tumblr: "tumblr",
+  TikTok: "tiktok",
+  Twitch: "twitch",
+  Medium: "medium",
+  Vimeo: "vimeo",
+  DeviantArt: "deviantart",
+  SoundCloud: "soundcloud",
+  Flickr: "flickr",
+  Dribbble: "dribbble",
+  Slack: "slack",
+  Blogger: "blogger",
+  GitLab: "gitlab",
+  Telegram: "telegram",
+  Patreon: "patreon",
+  Behance: "behance",
+  CodePen: "codepen",
+  Replit: "replit",
+  Steam: "steam",
+  Bandcamp: "bandcamp",
+  Kick: "kick",
+  Threads: "threads",
+  Spotify: "spotify",
+  Snapchat: "snapchat",
+  Gravatar: "gravatar",
+  Quora: "quora",
+  ProductHunt: "producthunt",
+  Etsy: "etsy",
+  Bluesky: "bluesky",
+  LastFM: "lastdotfm",
+  "Ko-fi": "kofi",
+  BuyMeACoffee: "buymeacoffee",
+  Gumroad: "gumroad",
+  "Itch.io": "itchdotio",
+  DevTo: "devdotto",
+  Hashnode: "hashnode",
+  Substack: "substack",
+  Mixcloud: "mixcloud",
+  VK: "vk",
+  Letterboxd: "letterboxd",
+  "Chess.com": "chessdotcom",
+  Keybase: "keybase",
+  Fiverr: "fiverr",
+  Freelancer: "freelancer",
+  "About.me": "aboutdotme",
+  Disqus: "disqus",
+  Trakt: "trakt",
+  Newgrounds: "newgrounds",
+  Wattpad: "wattpad",
+  Giphy: "giphy",
+  Codeberg: "codeberg",
+  Bitbucket: "bitbucket",
+  SourceForge: "sourceforge",
+  npm: "npm",
+  PyPI: "pypi",
+  "Docker Hub": "docker",
+  Kaggle: "kaggle",
+  HackerRank: "hackerrank",
+  LeetCode: "leetcode",
+  Codewars: "codewars",
+  freeCodeCamp: "freecodecamp",
+  CodeChef: "codechef",
+  Codeforces: "codeforces",
+  Imgur: "imgur",
+  "500px": "500px",
+  Unsplash: "unsplash",
+  ArtStation: "artstation",
+  Foursquare: "foursquare",
+  Untappd: "untappd",
+  Myspace: "myspace",
+  Lichess: "lichess",
+  Wikipedia: "wikipedia",
+  Weibo: "sinaweibo",
+  Douban: "douban",
+  Odnoklassniki: "odnoklassniki",
+  Xing: "xing",
+  Linktree: "linktree",
+  Venmo: "venmo",
+  PayPal: "paypal",
+  Liberapay: "liberapay",
+  "Open Collective": "opencollective",
+  Genius: "genius",
+  Discogs: "discogs",
+  Trello: "trello",
+  Figma: "figma",
+  "Hacker News": "ycombinator",
+  Glitch: "glitch",
+  CodeSandbox: "codesandbox",
+  Launchpad: "launchpad",
+  RubyGems: "rubygems",
+  GameJolt: "gamejolt",
+  Wellfound: "wellfound",
+};
+
+export function platformIcon(site) {
+  const wrap = el("div", "platform-icon");
+  const slug = ICON_SLUGS[site];
+  const monogram = () => {
+    wrap.textContent = site.charAt(0).toUpperCase();
+  };
+  if (slug) {
+    const img = new Image(22, 22);
+    img.alt = "";
+    img.loading = "lazy";
+    img.addEventListener("error", monogram);
+    img.src = "https://cdn.simpleicons.org/" + slug;
+    wrap.appendChild(img);
+  } else {
+    monogram();
+  }
+  return wrap;
+}
